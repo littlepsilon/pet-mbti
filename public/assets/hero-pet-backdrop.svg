@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="warmGlowLeft" cx="12%" cy="18%" r="42%">
+      <stop offset="0%" stop-color="#fdebd0" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#fdebd0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coolGlowRight" cx="88%" cy="16%" r="40%">
+      <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="meadowBack" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e3f1e8" stop-opacity="0.58"/>
+      <stop offset="50%" stop-color="#eef5e8" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#e2eef8" stop-opacity="0.52"/>
+    </linearGradient>
+    <linearGradient id="meadowFront" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f6ead8" stop-opacity="0.62"/>
+      <stop offset="48%" stop-color="#f3eee4" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#e5f1e7" stop-opacity="0.58"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft watercolor ambient corner glows (transparent center for crisp text readability) -->
+  <rect width="1200" height="420" fill="url(#warmGlowLeft)"/>
+  <rect width="1200" height="420" fill="url(#coolGlowRight)"/>
+
+  <!-- Calm pastel watercolor clouds in upper corners -->
+  <g fill="#ffffff" fill-opacity="0.58" stroke="#d9d1c5" stroke-opacity="0.22" stroke-width="1.2">
+    <path d="M 98 62 C 98 49 110 40 124 42 C 131 29 151 28 160 40 C 172 38 184 47 184 59 C 184 68 176 74 166 74 L 112 74 C 104 74 98 69 98 62 Z"/>
+    <path d="M 1012 56 C 1012 44 1024 36 1037 38 C 1045 26 1064 26 1073 38 C 1086 36 1098 45 1098 56 C 1098 65 1090 71 1080 71 L 1026 71 C 1018 71 1012 65 1012 56 Z"/>
+  </g>
+  <g fill="#eff6ff" fill-opacity="0.55">
+    <path d="M 188 94 C 188 86 196 81 205 82 C 210 74 223 74 229 82 C 237 81 244 87 244 94 C 244 100 239 104 232 104 L 197 104 C 192 104 188 100 188 94 Z"/>
+    <path d="M 950 92 C 950 84 958 79 967 80 C 973 72 986 72 992 80 C 1000 79 1007 85 1007 92 C 1007 98 1002 102 995 102 L 959 102 C 954 102 950 98 950 92 Z"/>
+  </g>
+
+  <!-- Subtle corner sparkles & tiny floating hearts -->
+  <g fill="#d48c70" fill-opacity="0.22">
+    <path d="M 134 118 C 129 114 126 111 128.5 108 C 130.2 106 132.8 107.2 134 109.4 C 135.2 107.2 137.8 106 139.5 108 C 142 111 139 114 134 118 Z"/>
+    <path d="M 1066 120 C 1061 116 1058 113 1060.5 110 C 1062.2 108 1064.8 109.2 1066 111.4 C 1067.2 109.2 1069.8 108 1071.5 110 C 1074 113 1071 116 1066 120 Z"/>
+  </g>
+  <g fill="#5b8a72" fill-opacity="0.22">
+    <path d="M 212 44 L 214.5 50 L 220.5 52.5 L 214.5 55 L 212 61 L 209.5 55 L 203.5 52.5 L 209.5 50 Z"/>
+    <path d="M 982 40 L 984 45 L 989 47 L 984 49 L 982 54 L 980 49 L 975 47 L 980 45 Z"/>
+  </g>
+
+  <!-- Rolling pastel meadow hills hugging the lower edge -->
+  <path d="M 0 364 C 165 322 335 336 520 368 C 710 400 940 318 1200 352 L 1200 420 L 0 420 Z" fill="url(#meadowBack)"/>
+  <path d="M 0 384 C 210 354 430 398 670 378 C 875 360 1055 344 1200 374 L 1200 420 L 0 420 Z" fill="url(#meadowFront)"/>
+
+  <!-- Subtle meadow grass tufts & tiny daisies -->
+  <g stroke="#6f9c82" stroke-opacity="0.28" stroke-width="1.6" stroke-linecap="round" fill="none">
+    <path d="M 148 378 Q 145 366 139 360 M 151 378 Q 152 365 157 359"/>
+    <path d="M 1044 374 Q 1041 362 1036 357 M 1048 374 Q 1050 362 1055 356"/>
+    <path d="M 248 392 Q 246 383 242 378 M 252 392 Q 254 384 258 379"/>
+    <path d="M 944 388 Q 942 379 938 374 M 948 388 Q 950 380 954 375"/>
+  </g>
+  <g fill="#e5b887" fill-opacity="0.34">
+    <circle cx="164" cy="374" r="2.6"/>
+    <circle cx="1028" cy="372" r="2.6"/>
+    <circle cx="272" cy="396" r="2.2"/>
+    <circle cx="918" cy="392" r="2.2"/>
+  </g>
+
+  <!-- Bottom-left silhouette: Happy seated puppy on the meadow -->
+  <g transform="translate(152, 368)" fill="#9c6f4b" fill-opacity="0.22" stroke="#7c5233" stroke-opacity="0.28" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Wagging tail -->
+    <path d="M -26 4 C -36 -2 -39 -12 -33 -19" fill="none" stroke-width="2.2"/>
+    <path d="M -39 -12 C -41 -15 -41 -18 -39 -21" fill="none" stroke-opacity="0.18" stroke-width="1.2"/>
+    <!-- Body -->
+    <path d="M -24 14 C -25 -2 -16 -12 -4 -12 C 9 -12 18 -3 18 11 C 18 16 14 19 8 19 L -16 19 C -21 19 -24 17 -24 14 Z"/>
+    <!-- Head -->
+    <circle cx="5" cy="-22" r="14"/>
+    <!-- Floppy ears -->
+    <path d="M -7 -26 C -15 -23 -17 -11 -10 -7 C -6 -5 -4 -10 -5 -18"/>
+    <path d="M 16 -27 C 24 -24 26 -13 20 -9 C 16 -7 14 -12 15 -19"/>
+    <!-- Collar -->
+    <path d="M -4 -9 C 2 -6 9 -6 14 -9" fill="none" stroke="#3b63ad" stroke-opacity="0.30" stroke-width="2.4"/>
+    <!-- Happy smiling face -->
+    <path d="M 0 -24 C 1.2 -26 3.2 -26 4.4 -24" fill="none" stroke="#6c4529" stroke-opacity="0.34" stroke-width="1.4"/>
+    <path d="M 8 -24 C 9.2 -26 11.2 -26 12.4 -24" fill="none" stroke="#6c4529" stroke-opacity="0.34" stroke-width="1.4"/>
+    <ellipse cx="6.2" cy="-19.5" rx="2.4" ry="1.6" fill="#6c4529" fill-opacity="0.34" stroke="none"/>
+    <path d="M 3.2 -16.8 C 4.8 -15.0 7.6 -15.0 9.2 -16.8" fill="none" stroke="#6c4529" stroke-opacity="0.32" stroke-width="1.3"/>
+  </g>
+
+  <!-- Subtle tiny paw trail near left meadow -->
+  <g transform="translate(232, 386) rotate(-14)" fill="#8b5e3c" fill-opacity="0.18">
+    <ellipse cx="0" cy="3.5" rx="4.2" ry="3.2"/>
+    <circle cx="-4.6" cy="-1.2" r="1.7"/>
+    <circle cx="-1.6" cy="-3.6" r="1.8"/>
+    <circle cx="1.8" cy="-3.6" r="1.8"/>
+    <circle cx="4.8" cy="-1.1" r="1.7"/>
+  </g>
+
+  <!-- Bottom-right silhouette: Happy perched cat with curled tail -->
+  <g transform="translate(1046, 368)" fill="#5b8a72" fill-opacity="0.22" stroke="#456e59" stroke-opacity="0.28" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Graceful curled tail -->
+    <path d="M 18 13 C 32 13 38 3 34 -8 C 31 -15 24 -16 22 -11" fill="none" stroke-width="2.3"/>
+    <!-- Seated cat body -->
+    <path d="M -16 14 C -17 -1 -10 -12 1 -12 C 12 -12 19 -1 19 13 C 19 17 15 19 9 19 L -9 19 C -14 19 -16 17 -16 14 Z"/>
+    <!-- Cat head -->
+    <circle cx="-2" cy="-22" r="13"/>
+    <!-- Pointed ears -->
+    <path d="M -12 -30 L -14 -41 L -4 -34"/>
+    <path d="M 2 -34 L 11 -41 L 10 -29"/>
+    <!-- Happy closed eyes & whiskers -->
+    <path d="M -7.5 -22.5 C -6.3 -24.2 -4.3 -24.2 -3.1 -22.5" fill="none" stroke="#365947" stroke-opacity="0.34" stroke-width="1.4"/>
+    <path d="M 0.5 -22.5 C 1.7 -24.2 3.7 -24.2 4.9 -22.5" fill="none" stroke="#365947" stroke-opacity="0.34" stroke-width="1.4"/>
+    <path d="M -2.2 -19.2 L -0.4 -19.2 L -1.3 -18.0 Z" fill="#365947" fill-opacity="0.34" stroke="none"/>
+    <path d="M -14 -20 L -21 -21 M -13.5 -17.5 L -20.5 -16.5" fill="none" stroke="#365947" stroke-opacity="0.24" stroke-width="1.15"/>
+    <path d="M 10 -20 L 17 -21 M 9.5 -17.5 L 16.5 -16.5" fill="none" stroke="#365947" stroke-opacity="0.24" stroke-width="1.15"/>
+  </g>
+
+  <!-- Subtle tiny paw print near right meadow -->
+  <g transform="translate(966, 384) rotate(16)" fill="#5b8a72" fill-opacity="0.18">
+    <ellipse cx="0" cy="3.5" rx="4.2" ry="3.2"/>
+    <circle cx="-4.6" cy="-1.2" r="1.7"/>
+    <circle cx="-1.6" cy="-3.6" r="1.8"/>
+    <circle cx="1.8" cy="-3.6" r="1.8"/>
+    <circle cx="4.8" cy="-1.1" r="1.7"/>
+  </g>
+</svg>

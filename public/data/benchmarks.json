@@ -1,0 +1,654 @@
+{
+  "schema_version": "1.0.0",
+  "project": "Pet MBTI Oracle & Fairness-Boosted Shelter Matching",
+  "compliance": {
+    "live_scraping": false,
+    "data_sources": [
+      "Kaggle PetFinder.my Adoption Prediction (starter train.csv + train_sentiment + train_metadata)"
+    ],
+    "payments_mode": "none_static_demo_only",
+    "pii_sanitization": "Regex-verified removal of emails, phone numbers, URLs, social handles, and contact lines",
+    "raw_pet_photos_copied": 0
+  },
+  "adoption_dataset": {
+    "n_total_profiles": 14993,
+    "n_dogs": 8132,
+    "n_cats": 6861,
+    "n_sentiment_files_matched": 14442,
+    "n_unique_rescuers": 5595,
+    "personality_keyword_coverage": 0.6837,
+    "overall_longstay_rate_speed4": 0.2799,
+    "no_photo_longstay_rate_speed4": 0.6246,
+    "calibration": {
+      "method": "ZCA decorrelation + Median/Z-score calibration + tanh(z/1.4)",
+      "raw_means": [
+        0.3446,
+        0.2588,
+        -0.5006,
+        -0.1316
+      ],
+      "raw_stds": [
+        0.5394,
+        0.4441,
+        0.5808,
+        0.6006
+      ],
+      "whitened_medians": [
+        -0.0394,
+        -0.1288,
+        0.1801,
+        -0.2091
+      ],
+      "raw_to_calibrated_pearson_r": {
+        "EI": 0.9702,
+        "SN": 0.9623,
+        "TF": 0.9823,
+        "JP": 0.9566
+      }
+    },
+    "mbti_distribution_16types": {
+      "INTJ": {
+        "count": 1004,
+        "share": 0.067
+      },
+      "INTP": {
+        "count": 1063,
+        "share": 0.0709
+      },
+      "ENTJ": {
+        "count": 918,
+        "share": 0.0612
+      },
+      "ENTP": {
+        "count": 828,
+        "share": 0.0552
+      },
+      "INFJ": {
+        "count": 946,
+        "share": 0.0631
+      },
+      "INFP": {
+        "count": 801,
+        "share": 0.0534
+      },
+      "ENFJ": {
+        "count": 1016,
+        "share": 0.0678
+      },
+      "ENFP": {
+        "count": 920,
+        "share": 0.0614
+      },
+      "ISTJ": {
+        "count": 870,
+        "share": 0.058
+      },
+      "ISFJ": {
+        "count": 870,
+        "share": 0.058
+      },
+      "ESTJ": {
+        "count": 879,
+        "share": 0.0586
+      },
+      "ESFJ": {
+        "count": 994,
+        "share": 0.0663
+      },
+      "ISTP": {
+        "count": 1004,
+        "share": 0.067
+      },
+      "ISFP": {
+        "count": 938,
+        "share": 0.0626
+      },
+      "ESTP": {
+        "count": 931,
+        "share": 0.0621
+      },
+      "ESFP": {
+        "count": 1011,
+        "share": 0.0674
+      }
+    },
+    "mbti_min_share": 0.0534,
+    "mbti_max_share": 0.0709,
+    "mbti_entropy_bits": 3.9957,
+    "mbti_max_entropy_bits": 4.0,
+    "tier_validation": {
+      "T1_Urgent_Medical": {
+        "count": 515,
+        "share": 0.0343,
+        "actual_longstay_rate_speed4": 0.3592
+      },
+      "T2_LongStay_Risk": {
+        "count": 967,
+        "share": 0.0645,
+        "actual_longstay_rate_speed4": 0.4974
+      },
+      "T3_Growth_Boost": {
+        "count": 7715,
+        "share": 0.5146,
+        "actual_longstay_rate_speed4": 0.3406
+      },
+      "T4_FastTrack_Ambassador": {
+        "count": 5796,
+        "share": 0.3866,
+        "actual_longstay_rate_speed4": 0.1558
+      }
+    },
+    "rescuer_segments": {
+      "solo_citizen": {
+        "rescuers": 3783,
+        "share": 0.6761
+      },
+      "micro_foster": {
+        "rescuers": 1636,
+        "share": 0.2924
+      },
+      "community_rescue": {
+        "rescuers": 157,
+        "share": 0.0281
+      },
+      "high_volume_shelter": {
+        "rescuers": 19,
+        "share": 0.0034
+      }
+    },
+    "adopter_bridge": {
+      "n_profiles": 14993,
+      "bonferroni_alpha": 0.0025,
+      "significant_axis_cue_pairs": 18,
+      "total_axis_cue_pairs": 20,
+      "axis_cue_matrix": [
+        {
+          "axis": "EI",
+          "pos_pole": "E",
+          "neg_pole": "I",
+          "adopter_cue": "indoor_home",
+          "rate_pos": 0.1016,
+          "rate_neg": 0.0932,
+          "lift_pos_vs_neg": 1.09,
+          "chi2": 2.91,
+          "p_value": 0.08825,
+          "bonferroni_significant": false
+        },
+        {
+          "axis": "EI",
+          "pos_pole": "E",
+          "neg_pole": "I",
+          "adopter_cue": "family_kids",
+          "rate_pos": 0.1863,
+          "rate_neg": 0.1159,
+          "lift_pos_vs_neg": 1.607,
+          "chi2": 144.3,
+          "p_value": 3.051e-33,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "EI",
+          "pos_pole": "E",
+          "neg_pole": "I",
+          "adopter_cue": "other_pets",
+          "rate_pos": 0.1407,
+          "rate_neg": 0.0945,
+          "lift_pos_vs_neg": 1.49,
+          "chi2": 76.9,
+          "p_value": 1.797e-18,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "EI",
+          "pos_pole": "E",
+          "neg_pole": "I",
+          "adopter_cue": "loving_patient",
+          "rate_pos": 0.238,
+          "rate_neg": 0.1981,
+          "lift_pos_vs_neg": 1.201,
+          "chi2": 34.69,
+          "p_value": 3.868e-09,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "EI",
+          "pos_pole": "E",
+          "neg_pole": "I",
+          "adopter_cue": "experienced_active",
+          "rate_pos": 0.34,
+          "rate_neg": 0.0914,
+          "lift_pos_vs_neg": 3.721,
+          "chi2": 1368.05,
+          "p_value": 1.838e-299,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "SN",
+          "pos_pole": "S",
+          "neg_pole": "N",
+          "adopter_cue": "indoor_home",
+          "rate_pos": 0.1076,
+          "rate_neg": 0.0872,
+          "lift_pos_vs_neg": 1.234,
+          "chi2": 17.5,
+          "p_value": 2.875e-05,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "SN",
+          "pos_pole": "S",
+          "neg_pole": "N",
+          "adopter_cue": "family_kids",
+          "rate_pos": 0.1671,
+          "rate_neg": 0.1351,
+          "lift_pos_vs_neg": 1.237,
+          "chi2": 29.66,
+          "p_value": 5.153e-08,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "SN",
+          "pos_pole": "S",
+          "neg_pole": "N",
+          "adopter_cue": "other_pets",
+          "rate_pos": 0.1334,
+          "rate_neg": 0.1018,
+          "lift_pos_vs_neg": 1.31,
+          "chi2": 35.77,
+          "p_value": 2.225e-09,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "SN",
+          "pos_pole": "S",
+          "neg_pole": "N",
+          "adopter_cue": "loving_patient",
+          "rate_pos": 0.2337,
+          "rate_neg": 0.2024,
+          "lift_pos_vs_neg": 1.155,
+          "chi2": 21.38,
+          "p_value": 3.766e-06,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "SN",
+          "pos_pole": "S",
+          "neg_pole": "N",
+          "adopter_cue": "experienced_active",
+          "rate_pos": 0.2604,
+          "rate_neg": 0.171,
+          "lift_pos_vs_neg": 1.522,
+          "chi2": 176.34,
+          "p_value": 3.052e-40,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "TF",
+          "pos_pole": "T",
+          "neg_pole": "F",
+          "adopter_cue": "indoor_home",
+          "rate_pos": 0.0803,
+          "rate_neg": 0.1146,
+          "lift_pos_vs_neg": 0.701,
+          "chi2": 49.74,
+          "p_value": 1.757e-12,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "TF",
+          "pos_pole": "T",
+          "neg_pole": "F",
+          "adopter_cue": "family_kids",
+          "rate_pos": 0.1099,
+          "rate_neg": 0.1924,
+          "lift_pos_vs_neg": 0.571,
+          "chi2": 198.01,
+          "p_value": 5.679e-45,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "TF",
+          "pos_pole": "T",
+          "neg_pole": "F",
+          "adopter_cue": "other_pets",
+          "rate_pos": 0.0954,
+          "rate_neg": 0.1398,
+          "lift_pos_vs_neg": 0.682,
+          "chi2": 70.9,
+          "p_value": 3.754e-17,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "TF",
+          "pos_pole": "T",
+          "neg_pole": "F",
+          "adopter_cue": "loving_patient",
+          "rate_pos": 0.1307,
+          "rate_neg": 0.3054,
+          "lift_pos_vs_neg": 0.428,
+          "chi2": 669.51,
+          "p_value": 1.276e-147,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "TF",
+          "pos_pole": "T",
+          "neg_pole": "F",
+          "adopter_cue": "experienced_active",
+          "rate_pos": 0.2065,
+          "rate_neg": 0.2249,
+          "lift_pos_vs_neg": 0.918,
+          "chi2": 7.42,
+          "p_value": 0.006439,
+          "bonferroni_significant": false
+        },
+        {
+          "axis": "JP",
+          "pos_pole": "J",
+          "neg_pole": "P",
+          "adopter_cue": "indoor_home",
+          "rate_pos": 0.1196,
+          "rate_neg": 0.0752,
+          "lift_pos_vs_neg": 1.59,
+          "chi2": 83.54,
+          "p_value": 6.242e-20,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "JP",
+          "pos_pole": "J",
+          "neg_pole": "P",
+          "adopter_cue": "family_kids",
+          "rate_pos": 0.1937,
+          "rate_neg": 0.1086,
+          "lift_pos_vs_neg": 1.784,
+          "chi2": 210.85,
+          "p_value": 8.959e-48,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "JP",
+          "pos_pole": "J",
+          "neg_pole": "P",
+          "adopter_cue": "other_pets",
+          "rate_pos": 0.127,
+          "rate_neg": 0.1082,
+          "lift_pos_vs_neg": 1.174,
+          "chi2": 12.58,
+          "p_value": 0.0003904,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "JP",
+          "pos_pole": "J",
+          "neg_pole": "P",
+          "adopter_cue": "loving_patient",
+          "rate_pos": 0.2294,
+          "rate_neg": 0.2066,
+          "lift_pos_vs_neg": 1.11,
+          "chi2": 11.28,
+          "p_value": 0.0007849,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "JP",
+          "pos_pole": "J",
+          "neg_pole": "P",
+          "adopter_cue": "experienced_active",
+          "rate_pos": 0.2452,
+          "rate_neg": 0.1862,
+          "lift_pos_vs_neg": 1.316,
+          "chi2": 76.6,
+          "p_value": 2.093e-18,
+          "bonferroni_significant": true
+        }
+      ],
+      "omnibus_16type_by_cue": {
+        "indoor_home": {
+          "overall_prevalence": 0.0974,
+          "chi2_df15": 175.73,
+          "dof": 15,
+          "p_value": 1.726e-29,
+          "top_mbti_type": "ESFJ",
+          "top_mbti_rate": 0.163,
+          "top_lift": 1.67
+        },
+        "family_kids": {
+          "overall_prevalence": 0.1511,
+          "chi2_df15": 598.48,
+          "dof": 15,
+          "p_value": 7.455e-118,
+          "top_mbti_type": "ESFJ",
+          "top_mbti_rate": 0.3078,
+          "top_lift": 2.04
+        },
+        "other_pets": {
+          "overall_prevalence": 0.1176,
+          "chi2_df15": 224.54,
+          "dof": 15,
+          "p_value": 2.103e-39,
+          "top_mbti_type": "ESFJ",
+          "top_mbti_rate": 0.2062,
+          "top_lift": 1.75
+        },
+        "loving_patient": {
+          "overall_prevalence": 0.218,
+          "chi2_df15": 729.79,
+          "dof": 15,
+          "p_value": 8.285e-146,
+          "top_mbti_type": "ESFJ",
+          "top_mbti_rate": 0.336,
+          "top_lift": 1.54
+        },
+        "experienced_active": {
+          "overall_prevalence": 0.2157,
+          "chi2_df15": 1683.63,
+          "dof": 15,
+          "p_value": 0.0,
+          "top_mbti_type": "ESTJ",
+          "top_mbti_rate": 0.4994,
+          "top_lift": 2.32
+        }
+      },
+      "top_highlights": [
+        {
+          "axis": "EI",
+          "pos_pole": "E",
+          "neg_pole": "I",
+          "adopter_cue": "experienced_active",
+          "rate_pos": 0.34,
+          "rate_neg": 0.0914,
+          "lift_pos_vs_neg": 3.721,
+          "chi2": 1368.05,
+          "p_value": 1.838e-299,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "TF",
+          "pos_pole": "T",
+          "neg_pole": "F",
+          "adopter_cue": "loving_patient",
+          "rate_pos": 0.1307,
+          "rate_neg": 0.3054,
+          "lift_pos_vs_neg": 0.428,
+          "chi2": 669.51,
+          "p_value": 1.276e-147,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "JP",
+          "pos_pole": "J",
+          "neg_pole": "P",
+          "adopter_cue": "family_kids",
+          "rate_pos": 0.1937,
+          "rate_neg": 0.1086,
+          "lift_pos_vs_neg": 1.784,
+          "chi2": 210.85,
+          "p_value": 8.959e-48,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "TF",
+          "pos_pole": "T",
+          "neg_pole": "F",
+          "adopter_cue": "family_kids",
+          "rate_pos": 0.1099,
+          "rate_neg": 0.1924,
+          "lift_pos_vs_neg": 0.571,
+          "chi2": 198.01,
+          "p_value": 5.679e-45,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "SN",
+          "pos_pole": "S",
+          "neg_pole": "N",
+          "adopter_cue": "experienced_active",
+          "rate_pos": 0.2604,
+          "rate_neg": 0.171,
+          "lift_pos_vs_neg": 1.522,
+          "chi2": 176.34,
+          "p_value": 3.052e-40,
+          "bonferroni_significant": true
+        },
+        {
+          "axis": "EI",
+          "pos_pole": "E",
+          "neg_pole": "I",
+          "adopter_cue": "family_kids",
+          "rate_pos": 0.1863,
+          "rate_neg": 0.1159,
+          "lift_pos_vs_neg": 1.607,
+          "chi2": 144.3,
+          "p_value": 3.051e-33,
+          "bonferroni_significant": true
+        }
+      ]
+    },
+    "age_adjusted_sterilization": {
+      "naive_sterilized_longstay_rate": 0.4163,
+      "naive_unsterilized_longstay_rate": 0.214,
+      "by_age_bucket": [
+        {
+          "age_bucket": "0-3m (Baby)",
+          "sterilized_n": 279,
+          "sterilized_longstay_rate": 0.3226,
+          "unsterilized_n": 6919,
+          "unsterilized_longstay_rate": 0.1596
+        },
+        {
+          "age_bucket": "4-12m (Young)",
+          "sterilized_n": 1369,
+          "sterilized_longstay_rate": 0.4171,
+          "unsterilized_n": 2314,
+          "unsterilized_longstay_rate": 0.3379
+        },
+        {
+          "age_bucket": "13-36m (Adult)",
+          "sterilized_n": 946,
+          "sterilized_longstay_rate": 0.4693,
+          "unsterilized_n": 568,
+          "unsterilized_longstay_rate": 0.3486
+        },
+        {
+          "age_bucket": "37m+ (Mature/Senior)",
+          "sterilized_n": 507,
+          "sterilized_longstay_rate": 0.3669,
+          "unsterilized_n": 276,
+          "unsterilized_longstay_rate": 0.2609
+        }
+      ]
+    },
+    "curated_index_count": 192,
+    "curated_per_mbti": 12
+  },
+  "models": {
+    "pet_matcher_ranker": {
+      "file": "pet_matcher_ranker.onnx",
+      "size_bytes": 16497,
+      "sha256": "4308010886f03f20c615d012db6557a7899d53c5eaaedaaf671027e5f87d6f86",
+      "latency": {
+        "b1_p50_ms": 0.0104,
+        "b1_p95_ms": 0.0113,
+        "b192_p50_ms": 0.0265,
+        "b192_p95_ms": 0.0304
+      },
+      "metrics": {
+        "prevalence_speed4": 0.2799,
+        "cv5_mlp_roc_auc": 0.7428,
+        "cv5_mlp_pr_auc": 0.5107,
+        "cv5_mlp_fold_roc_std": 0.0048,
+        "cv5_logreg_roc_auc": 0.7041,
+        "cv5_logreg_pr_auc": 0.4655,
+        "loso_15states_pooled_roc_auc": 0.7097,
+        "loso_15states_pooled_pr_auc": 0.472,
+        "loso_15states_macro_roc_auc": 0.7083,
+        "joint_holdout_risk_roc_auc": 0.7432,
+        "joint_holdout_risk_pr_auc": 0.532,
+        "joint_holdout_match_mae": 0.0471,
+        "joint_holdout_match_r2": 0.8424
+      }
+    }
+  },
+  "unit_economics_1000_mau": {
+    "mau": 1000,
+    "estimated_monthly_sessions": 2400,
+    "estimated_monthly_inferences": 5280,
+    "estimated_monthly_egress_gb": 0.439,
+    "github_pages_free_bandwidth_gb": 100.0,
+    "architectures": {
+      "static_edge_browser_onnx": {
+        "hosting": "GitHub Pages + Browser ONNX WASM",
+        "monthly_cost_usd": 0.0,
+        "cost_per_mau_usd": 0.0,
+        "cost_per_1k_inferences_usd": 0.0
+      },
+      "cloud_cpu_api_baseline": {
+        "hosting": "Managed 1-vCPU Container + HTTPS Ingress",
+        "monthly_cost_usd": 29.0,
+        "cost_per_mau_usd": 0.029,
+        "cost_per_1k_inferences_usd": 5.4924
+      },
+      "cloud_gpu_api_baseline": {
+        "hosting": "Managed T4 GPU Inference Service",
+        "monthly_cost_usd": 185.0,
+        "cost_per_mau_usd": 0.185,
+        "cost_per_1k_inferences_usd": 35.0379
+      }
+    },
+    "savings_vs_cloud_cpu_usd_per_year": 348.0,
+    "savings_vs_cloud_gpu_usd_per_year": 2220.0,
+    "simulated_sandbox_funnel_note": "Illustrative synthetic projection (sandbox payments only)",
+    "simulated_monthly_donors": 60,
+    "simulated_monthly_gross_myr": 2100.0,
+    "infra_overhead_pct_static_edge": 0.0
+  },
+  "ab_fairness_simulation": {
+    "n_synthetic_adopters": 2000,
+    "slate_size": 4,
+    "control_popularity_only": {
+      "total_impressions": 8000,
+      "t1_t2_impression_share": 0.0525,
+      "total_sponsor_conversions": 181,
+      "overall_conversion_rate_per_user": 0.0905,
+      "t1_t2_sponsor_conversions": 13,
+      "t1_t2_sponsor_share": 0.0718,
+      "exposure_gini": 0.8372
+    },
+    "treatment_mbti_fairness_onnx": {
+      "total_impressions": 8000,
+      "t1_t2_impression_share": 0.6934,
+      "total_sponsor_conversions": 420,
+      "overall_conversion_rate_per_user": 0.21,
+      "t1_t2_sponsor_conversions": 318,
+      "t1_t2_sponsor_share": 0.7571,
+      "exposure_gini": 0.6327
+    },
+    "lift_summary": {
+      "t1_t2_sponsor_conversion_multiplier": 24.46,
+      "t1_t2_sponsor_share_delta_pp": 68.53,
+      "overall_conversion_lift_pct": 132.04,
+      "exposure_gini_reduction": 0.2045
+    }
+  }
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="{% if page.path contains '.ko.' %}ko{% else %}en{% endif %}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#fbf8f3" />
+  <title>{% if page.title and page.title != site.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }} — Browser ONNX Animal MBTI &amp; Shelter Matcher{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}" />
+  <meta property="og:title" content="{{ page.title | default: site.title }}" />
+  <meta property="og:description" content="{{ page.description | default: site.description }}" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="{{ '/public/assets/icon-pet-mbti.svg' | relative_url }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="{{ '/assets/css/pages.css' | relative_url }}" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  {% assign is_ko = false %}
+  {% if page.path contains '.ko.' %}
+    {% assign is_ko = true %}
+  {% endif %}
+
+  <header class="pages-header">
+    <div class="pages-container pages-header-inner">
+      <a class="pages-brand" href="{{ '/' | relative_url }}" aria-label="Pet MBTI Portfolio Home">
+        <span class="pages-brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="8" fill="#2f6f5e"/>
+            <circle cx="9.5" cy="11" r="2.2" fill="#fbf8f3"/>
+            <circle cx="18.5" cy="11" r="2.2" fill="#fbf8f3"/>
+            <circle cx="14" cy="8.5" r="2.2" fill="#fbf8f3"/>
+            <path d="M9.2 17.4C9.2 14.9 11.3 13.5 14 13.5C16.7 13.5 18.8 14.9 18.8 17.4C18.8 19.2 17.2 20.5 14 20.5C10.8 20.5 9.2 19.2 9.2 17.4Z" fill="#fbf8f3"/>
+          </svg>
+        </span>
+        <span class="pages-brand-text">
+          <span class="pages-brand-title">Pet MBTI</span>
+          <span class="pages-brand-sub">Portfolio Docs &amp; Browser ONNX</span>
+        </span>
+      </a>
+
+      <nav class="pages-nav" aria-label="Documentation navigation">
+        <a class="pages-nav-link{% if page.url == '/' or page.url == '/index.html' %} is-active{% endif %}" href="{{ '/' | relative_url }}">Overview</a>
+        <a class="pages-nav-link{% if page.path contains 'DATA_ANALYSIS' %} is-active{% endif %}" href="{{ '/docs/DATA_ANALYSIS.html' | relative_url }}">Data Analysis</a>
+        <a class="pages-nav-link{% if page.path contains 'MODEL_CARD' %} is-active{% endif %}" href="{{ '/docs/MODEL_CARD.html' | relative_url }}">Model Card</a>
+        {% if is_ko %}
+          <a class="pages-nav-link pages-lang-pill" href="{{ '/' | relative_url }}" hreflang="en">EN</a>
+        {% else %}
+          <a class="pages-nav-link pages-lang-pill" href="{{ '/README.ko.html' | relative_url }}" hreflang="ko">한국어</a>
+        {% endif %}
+      </nav>
+
+      <div class="pages-header-cta">
+        <a class="pages-btn pages-btn-primary" href="{{ '/public/' | relative_url }}">
+          <span aria-hidden="true">&#9654;</span>
+          <span>{% if is_ko %}라이브 데모 실행{% else %}Launch Demo{% endif %}</span>
+        </a>
+        <a class="pages-btn pages-btn-dark" href="{{ site.github.repository_url | default: 'https://github.com/littlepsilon/pet-mbti' }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="pages-container pages-main" tabindex="-1">
+    <div class="pages-quickbar">
+      <div class="pages-quickbar-copy">
+        <span class="pages-eyebrow">{% if is_ko %}Warm Botanical · Zero-Backend Static Edge{% else %}Warm Botanical · Zero-Backend Static Edge{% endif %}</span>
+        <p class="pages-quickbar-text">
+          {% if is_ko %}
+            브라우저 내장 16.5 KB ONNX 모델로 서버 전송 없이 16종 동물 MBTI와 보호소 매칭을 바로 체험해 보세요.
+          {% else %}
+            Try the 40-question trilingual Animal MBTI quiz and live 16.5 KB browser ONNX shelter matcher with zero data upload.
+          {% endif %}
+        </p>
+      </div>
+      <div class="pages-quickbar-actions">
+        <a class="pages-btn pages-btn-primary" href="{{ '/public/' | relative_url }}">
+          <span aria-hidden="true">&#9654;</span>
+          <span>{% if is_ko %}Pet MBTI 데모 열기{% else %}Launch Pet MBTI Demo{% endif %}</span>
+        </a>
+        {% if is_ko %}
+          <a class="pages-btn pages-btn-secondary" href="{{ '/' | relative_url }}">English Docs</a>
+        {% else %}
+          <a class="pages-btn pages-btn-secondary" href="{{ '/README.ko.html' | relative_url }}">한국어 문서</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <article class="pages-doc-card pages-prose">
+      {{ content }}
+    </article>
+  </main>
+
+  <footer class="pages-footer">
+    <div class="pages-container pages-footer-inner">
+      <p class="pages-footer-notice">
+        Independent portfolio project &amp; Kaggle <em>PetFinder.my – AI Fur Good</em> entry (not an official PetFinder.my service). Code &amp; ONNX weights under <a href="{{ '/LICENSE' | relative_url }}">MIT License</a>.
+      </p>
+      <nav class="pages-footer-links" aria-label="Footer links">
+        <a href="{{ '/public/' | relative_url }}">Live Demo</a>
+        <a href="{{ '/' | relative_url }}">English</a>
+        <a href="{{ '/README.ko.html' | relative_url }}">한국어</a>
+        <a href="{{ '/docs/DATA_ANALYSIS.html' | relative_url }}">Data Analysis</a>
+        <a href="{{ '/docs/MODEL_CARD.html' | relative_url }}">Model Card</a>
+        <a href="https://www.youtube.com/watch?v=KvsHfPLwVP4" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="{{ '/docs/Pet_MBTI_Omakase_Edition.pdf' | relative_url }}">Deck PDF</a>
+        <a href="{{ site.github.repository_url | default: 'https://github.com/littlepsilon/pet-mbti' }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var mermaidBlocks = document.querySelectorAll("pre > code.language-mermaid");
+      if (mermaidBlocks.length > 0 && window.mermaid) {
+        mermaidBlocks.forEach(function (codeEl) {
+          var pre = codeEl.parentElement;
+          var container = document.createElement("div");
+          container.className = "mermaid";
+          container.textContent = codeEl.textContent;
+          pre.parentNode.replaceChild(container, pre);
+        });
+        window.mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: "strict",
+          theme: "base",
+          themeVariables: {
+            background: "#fffdf9",
+            primaryColor: "#eef6f2",
+            primaryTextColor: "#2c2420",
+            primaryBorderColor: "#2f6f5e",
+            lineColor: "#786a60",
+            secondaryColor: "#fdf8ec",
+            tertiaryColor: "#fdf2ee",
+            fontFamily: "Noto Sans KR, Inter, sans-serif"
+          }
+        });
+        window.mermaid.run({ querySelector: ".mermaid" });
+      }
+
+      if (typeof window.renderMathInElement === "function") {
+        var prose = document.querySelector(".pages-prose");
+        if (prose) {
+          window.renderMathInElement(prose, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+            throwOnError: false
+          });
+        }
+      }
+
+      document.querySelectorAll(".pages-prose table").forEach(function (tbl) {
+        if (tbl.parentElement && tbl.parentElement.classList.contains("pages-table-wrap")) {
+          return;
+        }
+        var wrap = document.createElement("div");
+        wrap.className = "pages-table-wrap";
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+      });
+    });
+  </script>
+</body>
+</html>

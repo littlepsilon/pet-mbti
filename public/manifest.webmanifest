@@ -1,0 +1,24 @@
+{
+  "name": "Pet MBTI — Animal Personality & On-Device Shelter Matching",
+  "short_name": "Pet MBTI",
+  "description": "Zero-backend trilingual Animal MBTI Oracle and fairness-boosted on-device ONNX shelter companion matching (not an official PetFinder.my service).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f3",
+  "theme_color": "#2f6f5e",
+  "orientation": "portrait-primary",
+  "categories": [
+    "lifestyle",
+    "utilities",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "./assets/icon-pet-mbti.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

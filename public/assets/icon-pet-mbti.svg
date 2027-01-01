@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Pet MBTI Icon">
+  <defs>
+    <linearGradient id="poSageBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a7f6c"/>
+      <stop offset="100%" stop-color="#255a4c"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#poSageBg)"/>
+  <rect x="7" y="7" width="114" height="114" rx="22" fill="none" stroke="#fbf8f3" stroke-opacity="0.28" stroke-width="2.5"/>
+  <circle cx="38" cy="49" r="10.5" fill="#fbf8f3"/>
+  <circle cx="64" cy="36" r="11" fill="#fbf8f3"/>
+  <circle cx="90" cy="49" r="10.5" fill="#fbf8f3"/>
+  <path d="M37 80.5C37 66.8 48.8 57.5 64 57.5C79.2 57.5 91 66.8 91 80.5C91 91.5 81.2 98.5 64 98.5C46.8 98.5 37 91.5 37 80.5Z" fill="#fbf8f3"/>
+  <path d="M64 67.5L67.2 75.8L75.5 79L67.2 82.2L64 90.5L60.8 82.2L52.5 79L60.8 75.8Z" fill="#c96f53"/>
+</svg>

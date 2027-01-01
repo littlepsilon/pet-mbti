@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#fbf8f3" />
+  <title>Pet MBTI — Pet-Friendly Browser ONNX Demo · Animal Personality</title>
+  <meta name="description" content="Discover your animal MBTI counterpart, everyday behavioral patterns, and daily oracle in a calm 40-question flow—paired with live 16.5 KB browser ONNX (pet_matcher_ranker.onnx) shelter companion matching." />
+  <meta property="og:title" content="Pet MBTI — Pet-Friendly Browser ONNX Demo · Animal Personality" />
+  <meta property="og:description" content="40 everyday behavioral questions, 16 storybook animal portraits, objective insights, daily oracle, and live 16.5 KB on-device ONNX shelter matching." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/icon-pet-mbti.svg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Pet MBTI — Pet-Friendly Browser ONNX Demo · Animal Personality" />
+  <meta name="twitter:description" content="16 storybook animal portraits, 3 everyday behavioral patterns, daily oracle, and live 16.5 KB browser-native ONNX shelter matching." />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon-pet-mbti.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <canvas id="ambient-vfx-canvas" class="ambient-vfx-canvas" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main-content" data-i18n="skip_to_main">Skip to main content</a>
+  <noscript>
+    <div class="noscript-banner" role="alert">
+      <strong>JavaScript is required to run Pet MBTI.</strong>
+      Enable JavaScript to experience the 40-question Animal MBTI analysis, daily oracle, and 16.5 KB on-device ONNX shelter matching directly in your browser.
+    </div>
+  </noscript>
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="brand-home" aria-label="Pet MBTI Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="8" fill="#2f6f5e"/>
+            <circle cx="9.5" cy="11" r="2.2" fill="#fbf8f3"/>
+            <circle cx="18.5" cy="11" r="2.2" fill="#fbf8f3"/>
+            <circle cx="14" cy="8.5" r="2.2" fill="#fbf8f3"/>
+            <path d="M9.2 17.4C9.2 14.9 11.3 13.5 14 13.5C16.7 13.5 18.8 14.9 18.8 17.4C18.8 19.2 17.2 20.5 14 20.5C10.8 20.5 9.2 19.2 9.2 17.4Z" fill="#fbf8f3"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Pet MBTI</span>
+          <span class="brand-sub" data-i18n="brand_sub">Pet-Friendly Browser ONNX Demo · Animal MBTI</span>
+        </span>
+      </button>
+
+      <nav class="tab-nav" role="tablist" aria-label="Main navigation">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-oracle" tabindex="0" data-tab="oracle" id="tab-btn-oracle" data-i18n="tab_oracle">Animal MBTI</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-transparency" tabindex="-1" data-tab="transparency" id="tab-btn-transparency" data-i18n="tab_transparency">ONNX &amp; Data</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="engine-pill" id="global-engine-pill" title="Browser ONNX inference status">
+          <span class="status-dot" id="global-engine-dot" aria-hidden="true"></span>
+          <span id="global-engine-label">Loading ONNX…</span>
+        </div>
+        <div class="cache-pill hidden" id="offline-cache-pill" title="Offline cache status">
+          <span class="status-dot" id="offline-cache-dot" aria-hidden="true"></span>
+          <span id="offline-cache-label">Works offline</span>
+        </div>
+        <div class="sensory-toggles" role="group" aria-label="Sound and petal effect settings">
+          <button type="button" class="sensory-btn" id="btn-toggle-sfx" aria-pressed="false">
+            <svg class="sensory-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <span id="label-toggle-sfx">Sound OFF</span>
+          </button>
+          <button type="button" class="sensory-btn" id="btn-toggle-vfx" aria-pressed="false">
+            <svg class="sensory-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3c2.5 3.5 5 5.5 5 9a5 5 0 1 1-10 0c0-3.5 2.5-5.5 5-9Z"></path>
+            </svg>
+            <span id="label-toggle-vfx">Petals OFF</span>
+          </button>
+        </div>
+        <a class="header-doc-link" href="../" title="Documentation &amp; Architecture">README · Docs</a>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" id="lang-en" aria-pressed="true">
+            <svg class="lang-flag-svg" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
+              <rect width="18" height="12" fill="#b22234"/>
+              <rect y="1.7" width="18" height="1.3" fill="#ffffff"/>
+              <rect y="4.3" width="18" height="1.3" fill="#ffffff"/>
+              <rect y="6.9" width="18" height="1.3" fill="#ffffff"/>
+              <rect y="9.5" width="18" height="1.3" fill="#ffffff"/>
+              <rect width="8" height="6.5" fill="#3c3b6e"/>
+              <circle cx="2.3" cy="2" r="0.65" fill="#ffffff"/>
+              <circle cx="5.4" cy="2" r="0.65" fill="#ffffff"/>
+              <circle cx="3.85" cy="3.25" r="0.65" fill="#ffffff"/>
+              <circle cx="2.3" cy="4.5" r="0.65" fill="#ffffff"/>
+              <circle cx="5.4" cy="4.5" r="0.65" fill="#ffffff"/>
+            </svg>
+            <span>EN</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="ko" id="lang-ko" aria-pressed="false">
+            <svg class="lang-flag-svg" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
+              <rect width="18" height="12" fill="#ffffff"/>
+              <path d="M6 6A3 3 0 0 1 12 6A1.5 1.5 0 0 1 9 6A1.5 1.5 0 0 0 6 6Z" fill="#cd2e3a"/>
+              <path d="M6 6A3 3 0 0 0 12 6A1.5 1.5 0 0 0 9 6A1.5 1.5 0 0 1 6 6Z" fill="#0047a0"/>
+              <path d="M2.2 3.5L4.2 1.8M2.8 4.2L4.8 2.5M13.8 1.8L15.8 3.5M13.2 2.5L15.2 4.2M2.2 8.5L4.2 10.2M2.8 7.8L4.8 9.5M13.8 10.2L15.8 8.5M13.2 9.5L15.2 7.8" stroke="#1e293b" stroke-width="0.9" stroke-linecap="round"/>
+            </svg>
+            <span>한국어</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="ms" id="lang-ms" aria-pressed="false">
+            <svg class="lang-flag-svg" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
+              <rect width="18" height="12" fill="#ffffff"/>
+              <rect y="0" width="18" height="1.5" fill="#cc0001"/>
+              <rect y="3" width="18" height="1.5" fill="#cc0001"/>
+              <rect y="6" width="18" height="1.5" fill="#cc0001"/>
+              <rect y="9" width="18" height="1.5" fill="#cc0001"/>
+              <rect width="9" height="6.8" fill="#010066"/>
+              <path d="M4.6 1.5A2.1 2.1 0 1 0 4.6 5.3A1.65 1.65 0 1 1 4.6 1.5Z" fill="#ffcc00"/>
+              <polygon points="6.3,2.1 6.6,3.0 7.5,3.0 6.8,3.6 7.1,4.5 6.3,3.9 5.5,4.5 5.8,3.6 5.1,3.0 6.0,3.0" fill="#ffcc00"/>
+            </svg>
+            <span>BM</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content" tabindex="-1">
+    <!-- ==================== TAB 1: ANIMAL MBTI ORACLE ==================== -->
+    <section class="tab-panel active" id="panel-oracle" role="tabpanel" aria-labelledby="tab-btn-oracle">
+      <!-- 1A. Hero & 16-Animal Portrait Quick-Peek -->
+      <div id="oracle-hero" class="quiz-flow-stage">
+        <div class="card hero-card">
+          <div class="hero-copy">
+            <span class="eyebrow" data-i18n="hero_eyebrow">Cozy Animal MBTI Salon · Browser ONNX Demo</span>
+            <h1 class="hero-title" data-i18n="hero_title">Which Gentle Animal Matches Your Rhythm? Animal MBTI &amp; Daily Oracle</h1>
+            <p class="hero-desc" data-i18n="hero_desc">
+              Answer 40 everyday behavioral questions and 3 home-rhythm prompts to uncover your storybook animal counterpart, objective behavioral patterns, and today's gentle oracle—then watch a 16.5 KB ONNX model (pet_matcher_ranker.onnx) run live in your browser to match shelter companions.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary btn-lg" id="btn-start-quiz" data-i18n="btn_start_quiz">Start 40-Question Analysis</button>
+              <button type="button" class="btn btn-secondary" id="btn-toggle-quick-mbti" data-i18n="btn_skip_mbti">Skip with my MBTI</button>
+            </div>
+            <div class="hero-meta-row">
+              <span class="meta-chip" data-i18n="meta_16_types">16 Storybook Portraits</span>
+              <span class="meta-chip" data-i18n="meta_fact_check">Behavioral Patterns &amp; Daily Oracle</span>
+              <span class="meta-chip" data-i18n="meta_192_pets">Live ONNX Companion Matching</span>
+              <span class="meta-chip" data-i18n="meta_privacy">No Sign-Up · Calm &amp; Readable</span>
+            </div>
+          </div>
+          <div class="hero-preview-grid" id="hero-avatar-showcase" aria-label="Featured animal character previews"></div>
+        </div>
+
+        <!-- 16-Animal Portrait Quick-Peek Grid -->
+        <div class="card quick-mbti-card" id="quick-mbti-drawer">
+          <div class="card-header-inline">
+            <div>
+              <h2 class="section-subtitle" data-i18n="quick_mbti_title">16-Animal Portrait Salon — Quick MBTI Peek</h2>
+              <p class="muted-text" data-i18n="quick_mbti_desc">Already know your type or curious about a friend or family member? Pick any animal portrait to explore its everyday behavioral patterns, daily oracle, and live ONNX companion matches.</p>
+            </div>
+          </div>
+          <div class="archetype-picker-grid" id="quick-mbti-grid"></div>
+        </div>
+      </div>
+
+      <!-- 1B. Seamless 40+3 Quiz Stage + Non-Intrusive Companion Pet -->
+      <div id="oracle-quiz" class="quiz-flow-stage hidden">
+        <div class="companion-layer" id="companion-layer">
+          <div class="companion-bubble" id="companion-bubble" role="status" aria-live="polite"></div>
+          <button type="button" class="quiz-companion-pet" id="quiz-companion-pet" aria-label="Pet companion cheer">
+            <img class="companion-avatar-img" src="./assets/mbti/ENFJ.jpg" alt="ENFJ Golden Retriever quiz companion" width="58" height="58" />
+            <span class="companion-badge" aria-hidden="true">✦</span>
+          </button>
+        </div>
+
+        <div class="card quiz-card">
+          <div class="quiz-top">
+            <span class="eyebrow" id="quiz-phase-label">Part 1 · Behavioral Rhythm 1/40</span>
+            <div class="quiz-progress-meta">
+              <span class="quiz-eta" id="quiz-eta">~75s left</span>
+              <span class="quiz-counter" id="quiz-counter">1 / 43</span>
+            </div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progress-bar">
+            <div class="progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <h2 class="quiz-question" id="quiz-question-text"></h2>
+          <div class="quiz-options" id="quiz-options-list"></div>
+          <div class="quiz-mirror-card hidden" id="quiz-mirror-toast" role="status" aria-live="polite">
+            <span class="quiz-mirror-kicker" id="quiz-mirror-kicker">✦ Pattern Note</span>
+            <p class="quiz-mirror-text" id="quiz-mirror-text"></p>
+          </div>
+          <div class="quiz-footer">
+            <button type="button" class="btn btn-ghost" id="btn-quiz-back" data-i18n="btn_back">Back</button>
+            <span class="quiz-kbd-hint" id="quiz-kbd-hint" data-i18n="quiz_kbd_hint">Shortcuts: 1–4 select · Backspace back</span>
+            <button type="button" class="btn btn-ghost" id="btn-quiz-cancel" data-i18n="btn_home">Back to Start</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1C. Shareable Result Stage -->
+      <div id="oracle-result" class="quiz-flow-stage hidden">
+        <div class="result-top-bar">
+          <div class="result-top-left">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-retake-quiz" data-i18n="btn_retake">Retake Quiz</button>
+            <label class="inline-select-wrap">
+              <span class="muted-text small-label" data-i18n="switch_type_label">Switch Animal:</span>
+              <select id="result-mbti-select" class="select-input"></select>
+            </label>
+          </div>
+          <div class="result-top-right">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-export-report" data-i18n="btn_save_report">Save Summary Report Sheet (PNG)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-png" data-i18n="btn_save_card">Save Portrait Card (PNG)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-story" data-i18n="btn_save_story">Save Story Card (9:16)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-share-link" data-i18n="btn_copy_link">Copy Type Link</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-full-link" data-i18n="btn_copy_full_link">Copy Full Result Link</button>
+          </div>
+        </div>
+
+        <!-- PRIORITY #1: Animal Character & Oracle Card -->
+        <div class="card result-profile-card" id="oracle-card-surface">
+          <div class="result-identity-grid">
+            <div class="result-avatar-col">
+              <div class="avatar-frame" id="result-avatar-wrap"></div>
+              <div class="trait-chips" id="result-traits"></div>
+            </div>
+            <div class="result-info-col">
+              <div class="badge-row">
+                <span class="mbti-badge" id="result-mbti-code">INTJ</span>
+                <span class="species-badge" id="result-animal-name">Quiet Black Cat</span>
+                <span class="date-badge" id="result-date-badge"></span>
+              </div>
+              <h2 class="result-archetype-title" id="result-archetype-title"></h2>
+              <p class="result-tagline" id="result-tagline"></p>
+
+              <!-- 4-Axis Percentage Balance Bars -->
+              <div class="axes-block" id="result-axes-bars"></div>
+            </div>
+          </div>
+
+          <!-- Character Summary & Observed Strengths -->
+          <div class="affirmation-stack">
+            <blockquote class="share-quote-box hidden" id="result-share-quote">
+              <span class="share-quote-label" data-i18n="share_quote_label">One-Line Character Summary</span>
+              <p class="share-quote-text" id="result-share-quote-text"></p>
+            </blockquote>
+            <div class="recognition-box hidden" id="result-recognition-box">
+              <span class="recognition-label" data-i18n="recognition_label">✦ Observed Strengths in Action</span>
+              <p class="recognition-text" id="result-recognition-text"></p>
+            </div>
+          </div>
+
+          <!-- Temperament Profile -->
+          <div class="temperament-panel hidden" id="result-temperament-section">
+            <div class="temperament-head">
+              <span class="eyebrow" data-i18n="temperament_eyebrow">Why This Animal? · Temperament Profile</span>
+              <h3 class="temperament-title" data-i18n="temperament_title">Cognitive &amp; Behavioral Profile</h3>
+            </div>
+            <p class="temperament-text" id="result-temperament-profile"></p>
+          </div>
+
+          <!-- 3 Everyday Situational Patterns + Natural Asset & Helpful Balance -->
+          <div class="fact-check-panel" id="result-fact-panel">
+            <div class="fact-check-head">
+              <span class="eyebrow" data-i18n="fact_check_eyebrow">Everyday Behavioral Patterns · 3-Second Read</span>
+              <h3 class="fact-check-title" data-i18n="fact_check_title">3 Everyday Situational Patterns</h3>
+            </div>
+            <ul class="fact-check-list" id="result-fact-checks"></ul>
+            <div class="charm-caution-grid">
+              <div class="insight-box insight-charm">
+                <span class="insight-label" data-i18n="charm_point_label">Natural Asset</span>
+                <p class="insight-text" id="result-charm-point"></p>
+              </div>
+              <div class="insight-box insight-caution">
+                <span class="insight-label" data-i18n="caution_tip_label">Helpful Balance</span>
+                <p class="insight-text" id="result-caution-tip"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Work · Relationships · Healing Insights -->
+          <div class="life-insights-panel hidden" id="result-life-insights-section">
+            <div class="life-insights-head">
+              <span class="eyebrow" data-i18n="life_insights_eyebrow">Three Pillars of Daily Rhythm · Salon Insights</span>
+              <h3 class="life-insights-title" data-i18n="life_insights_title">Work · Relationships · Evening Healing</h3>
+            </div>
+            <div class="life-insights-grid" id="result-life-insights"></div>
+          </div>
+
+          <!-- Today's Gentle Animal Oracle -->
+          <div class="fortune-panel" id="result-fortune-panel">
+            <div class="fortune-header">
+              <div class="fortune-title-group">
+                <span class="fortune-seal-emblem" aria-hidden="true">
+                  <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="18" cy="18" r="16" fill="#f7eedb" stroke="#c9a56b" stroke-width="1.5"/>
+                    <circle cx="18" cy="18" r="12" stroke="#c9a56b" stroke-width="1" stroke-dasharray="2 2"/>
+                    <path d="M18 9.5C19.6 13.4 22.6 16.4 26.5 18C22.6 19.6 19.6 22.6 18 26.5C16.4 22.6 13.4 19.6 9.5 18C13.4 16.4 16.4 13.4 18 9.5Z" fill="#b78842"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="eyebrow" data-i18n="fortune_eyebrow">Today's Gentle Animal Oracle</span>
+                  <h3 class="fortune-headline" id="result-fortune-headline"></h3>
+                </div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-cycle-fortune" data-i18n="btn_other_fortune">Another Reading</button>
+            </div>
+            <p class="fortune-reading" id="result-fortune-reading"></p>
+            <div class="fortune-lucky-grid">
+              <div class="lucky-box">
+                <span class="lucky-label" data-i18n="lucky_action_label">Today's Lucky Action</span>
+                <span class="lucky-value" id="result-lucky-action"></span>
+              </div>
+              <div class="lucky-box">
+                <span class="lucky-label" data-i18n="lucky_item_label">Lucky Charm</span>
+                <span class="lucky-value" id="result-lucky-item"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Natural Harmony & Opposite Rhythm (Clickable Miniature Portraits) -->
+          <div class="compat-row">
+            <div class="compat-cards-grid">
+              <button type="button" class="compat-portrait-card compat-good" id="btn-compat-type">
+                <div class="compat-mini-portrait" id="result-compat-avatar"></div>
+                <div class="compat-card-text">
+                  <span class="compat-tag" data-i18n="compat_label">Natural Harmony</span>
+                  <div class="compat-title-line">
+                    <strong id="result-compat-code">ENFP</strong>
+                    <span id="result-compat-name"></span>
+                  </div>
+                  <span class="compat-peek-hint" data-i18n="compat_peek_hint">Click to view &rarr;</span>
+                </div>
+              </button>
+              <button type="button" class="compat-portrait-card compat-rival" id="btn-rival-type">
+                <div class="compat-mini-portrait" id="result-rival-avatar"></div>
+                <div class="compat-card-text">
+                  <span class="compat-tag" data-i18n="rival_label">Opposite Rhythm</span>
+                  <div class="compat-title-line">
+                    <strong id="result-rival-code">ESFJ</strong>
+                    <span id="result-rival-name"></span>
+                  </div>
+                  <span class="compat-peek-hint" data-i18n="compat_peek_hint">Click to view &rarr;</span>
+                </div>
+              </button>
+            </div>
+            <p class="compat-note" id="result-compat-note"></p>
+          </div>
+        </div>
+
+        <!-- PRIORITY #2: Concise Statistical & ONNX Shelter Recommendations Justification -->
+        <div class="card matches-section" id="section-onnx-match">
+          <div class="onnx-bridge-banner">
+            <div class="section-header-split">
+              <div>
+                <span class="eyebrow" data-i18n="matches_eyebrow">Empirical Bridge · 14,993 Profiles &amp; 18/20 Chi-Square Proof · pet_matcher_ranker.onnx</span>
+                <h2 class="section-title" data-i18n="matches_title">Shelter Companions Who Share Your Rhythm (On-Device ONNX)</h2>
+                <p class="muted-text" data-i18n="matches_desc">
+                  Your 4 MBTI axes and lifestyle rhythm connect directly to our browser ONNX ranker trained on 14,993 PetFinder.my profiles (18/20 Bonferroni-significant Chi-square bridge). Fairness Boost ensures Special Care (T1) and Waiting Companions (T2) appear in every Top-4 slate.
+                </p>
+              </div>
+              <div class="runtime-badges">
+                <span class="metric-pill metric-pill-blue" id="matcher-latency-pill">On-Device Match</span>
+                <span class="metric-pill metric-pill-emerald" data-i18n="fairness_active_pill">T1/T2 Warm Fairness Boost</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive lifestyle selector for real-time browser ONNX re-ranking -->
+          <div class="lifestyle-bar" id="result-lifestyle-bar"></div>
+
+          <div class="shelter-grid" id="shelter-matches-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ONNX DEMO & DATA INSIGHTS ==================== -->
+    <section class="tab-panel" id="panel-transparency" role="tabpanel" aria-labelledby="tab-btn-transparency" hidden>
+      <div class="card compliance-banner">
+        <div class="compliance-title" data-i18n="compliance_title">Live Browser-Native ONNX Engineering Highlights</div>
+        <p class="compliance-body" data-i18n="compliance_body">
+          A 16.5 KB ONNX model (pet_matcher_ranker.onnx) runs live in browser RAM with a 14,993-profile PetFinder statistical MBTI bridge (18/20 Chi-square significant), $0/mo static edge engineering, and 8-Gate Zero-XSS PWA quality. Contest entry for PetFinder.my AI Fur Good (not an official PetFinder.my service) · Data: PetFinder.my starter datasets · Simulated demo.
+        </p>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div class="kpi-strip" id="transparency-kpi-strip"></div>
+
+      <!-- 2-Column Analytical Grid -->
+      <div class="transparency-grid">
+        <div class="card">
+          <h2 class="section-subtitle" data-i18n="t_tier_title">Intake-Only T1–T4 Companion Priority Validation (n = 14,993)</h2>
+          <p class="muted-text small-desc" data-i18n="t_tier_desc">Observable intake features (zero target leakage) identify Special Care (T1) and Waiting Companions (T2) for fair spotlighting.</p>
+          <div id="transparency-tier-bars" class="bar-chart-list"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-subtitle" data-i18n="t_econ_title">$0/mo Static Edge Economics &amp; Fairness Simulation</h2>
+          <p class="muted-text small-desc" data-i18n="t_econ_desc">Browser-native ONNX keeps monthly inference costs at $0.00 at 1,000 MAU while lifting exposure equity for T1/T2 companions.</p>
+          <div id="transparency-econ-block"></div>
+        </div>
+      </div>
+
+      <!-- 16-Type Calibration Balance -->
+      <div class="card">
+        <div class="section-header-split">
+          <div>
+            <h2 class="section-subtitle" data-i18n="t_mbti_title">16-Type MBTI Population Balance (n = 14,993 Profiles)</h2>
+            <p class="muted-text small-desc" id="transparency-mbti-meta"></p>
+          </div>
+        </div>
+        <div id="transparency-mbti-chart" class="mbti-dist-grid"></div>
+      </div>
+
+      <!-- Chi-Square Day-0 Bridge Table -->
+      <div class="card">
+        <h2 class="section-subtitle" data-i18n="t_bridge_title">Day-0 Statistical Bridge: Pet MBTI Axes &harr; Target Adopter Requirements</h2>
+        <p class="muted-text small-desc" id="transparency-bridge-meta"></p>
+        <div class="table-scroll">
+          <table class="data-table" id="transparency-bridge-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_axis">Axis</th>
+                <th data-i18n="th_cue">Adopter Cue</th>
+                <th data-i18n="th_rates">Positive vs Negative Pole</th>
+                <th data-i18n="th_lift">Lift</th>
+                <th data-i18n="th_chi2">&chi;&sup2; (p-value)</th>
+              </tr>
+            </thead>
+            <tbody id="transparency-bridge-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ONNX Model Provenance Registry -->
+      <div class="card">
+        <h2 class="section-subtitle" data-i18n="t_models_title">ONNX Model Registry &amp; SHA-256 Provenance</h2>
+        <p class="muted-text small-desc" data-i18n="t_models_desc">Loaded dynamically from public/models/manifest.json. MIT-licensed opset-13 FP32 MLP (16.5 KB).</p>
+        <div id="transparency-models-list" class="models-registry-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footer_notice">Contest entry for PetFinder.my AI Fur Good (not an official PetFinder.my service) · Data: PetFinder.my starter datasets · Simulated demo</p>
+      <nav class="footer-links" aria-label="Project documentation links">
+        <a href="../">README · Docs</a>
+        <a href="../README.ko.html">한국어 문서</a>
+        <a href="../docs/DATA_ANALYSIS.html">Data Analysis</a>
+        <a href="../docs/MODEL_CARD.html">Model Card</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

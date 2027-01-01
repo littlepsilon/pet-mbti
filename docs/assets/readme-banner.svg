@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Pet MBTI — Privacy-First Browser ONNX Animal MBTI and Shelter Matcher">
+  <defs>
+    <linearGradient id="bgCream" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffdf9"/>
+      <stop offset="55%" stop-color="#fbf8f3"/>
+      <stop offset="100%" stop-color="#f5efe6"/>
+    </linearGradient>
+    <radialGradient id="sageGlow" cx="14%" cy="22%" r="44%">
+      <stop offset="0%" stop-color="#eef6f2" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#eef6f2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amberGlow" cx="88%" cy="20%" r="42%">
+      <stop offset="0%" stop-color="#fdf8ec" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#fdf8ec" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="meadowHill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e3f1e8" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#f5efe6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f6ead8" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Card Surface -->
+  <rect x="2" y="2" width="1196" height="256" rx="18" fill="url(#bgCream)" stroke="#e7ddd0" stroke-width="2"/>
+  <rect x="2" y="2" width="1196" height="256" rx="18" fill="url(#sageGlow)"/>
+  <rect x="2" y="2" width="1196" height="256" rx="18" fill="url(#amberGlow)"/>
+
+  <!-- Champagne Gold Top Accent -->
+  <path d="M 20 2 H 1180 A 18 18 0 0 1 1198 20 V 6 H 2 V 20 A 18 18 0 0 1 20 2 Z" fill="#c9a56b"/>
+  <rect x="18" y="2" width="1164" height="4" fill="#c9a56b"/>
+
+  <!-- Soft Botanical Meadow Bottom -->
+  <path d="M 2 222 C 210 194 420 236 660 214 C 890 192 1040 212 1198 202 V 240 A 18 18 0 0 1 1180 258 H 20 A 18 18 0 0 1 2 240 Z" fill="url(#meadowHill)"/>
+
+  <!-- Subtle Sparkles & Botanical Accents -->
+  <g fill="#2f6f5e" fill-opacity="0.22">
+    <path d="M 1052 46 L 1055 54 L 1063 57 L 1055 60 L 1052 68 L 1049 60 L 1041 57 L 1049 54 Z"/>
+    <circle cx="1114" cy="76" r="4"/>
+    <circle cx="1088" cy="96" r="2.5"/>
+  </g>
+  <g fill="#b85d45" fill-opacity="0.22">
+    <circle cx="1128" cy="54" r="3"/>
+    <circle cx="1032" cy="84" r="2.5"/>
+  </g>
+
+  <!-- Paw Emblem Badge -->
+  <g transform="translate(64, 62)">
+    <rect width="72" height="72" rx="18" fill="#2f6f5e"/>
+    <circle cx="24" cy="28" r="5.6" fill="#fbf8f3"/>
+    <circle cx="48" cy="28" r="5.6" fill="#fbf8f3"/>
+    <circle cx="36" cy="21" r="5.6" fill="#fbf8f3"/>
+    <path d="M 23.2 44.8 C 23.2 38.2 28.8 34.6 36 34.6 C 43.2 34.6 48.8 38.2 48.8 44.8 C 48.8 49.6 44.6 53 36 53 C 27.4 53 23.2 49.6 23.2 44.8 Z" fill="#fbf8f3"/>
+  </g>
+
+  <!-- Main Title & Subtitle -->
+  <text x="158" y="95" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#2c2420" letter-spacing="-0.5">Pet MBTI</text>
+  <text x="348" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#2f6f5e">WARM BOTANICAL · ON-DEVICE ONNX</text>
+  <text x="158" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="500" fill="#574b44">Privacy-First Browser ONNX Animal MBTI &amp; Shelter Companion Matcher</text>
+
+  <!-- Feature Pills -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">
+    <rect x="158" y="156" width="186" height="32" rx="16" fill="#eef6f2" stroke="#bddbd0" stroke-width="1"/>
+    <text x="251" y="177" text-anchor="middle" fill="#2f6f5e">16 Animal Archetypes</text>
+
+    <rect x="356" y="156" width="178" height="32" rx="16" fill="#fdf8ec" stroke="#ebd6a7" stroke-width="1"/>
+    <text x="445" y="177" text-anchor="middle" fill="#a16b23">40Q EN · KO · BM</text>
+
+    <rect x="546" y="156" width="194" height="32" rx="16" fill="#fffdf9" stroke="#d5c7b5" stroke-width="1"/>
+    <text x="643" y="177" text-anchor="middle" fill="#2c2420">16.5 KB WASM ONNX</text>
+
+    <rect x="752" y="156" width="184" height="32" rx="16" fill="#fdf2ee" stroke="#f0cbc0" stroke-width="1"/>
+    <text x="844" y="177" text-anchor="middle" fill="#b85d45">$0.00/mo · 0 B Upload</text>
+  </g>
+
+  <!-- Right Side Botanical Silhouette (Seated Cat) -->
+  <g transform="translate(1078, 206)" fill="#2f6f5e" fill-opacity="0.16" stroke="#2f6f5e" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 22 14 C 38 14 44 2 40 -10 C 37 -18 28 -18 25 -12" fill="none"/>
+    <path d="M -20 16 C -21 -2 -12 -14 2 -14 C 15 -14 23 -2 23 14 C 23 19 18 22 11 22 L -11 22 C -17 22 -20 20 -20 16 Z"/>
+    <circle cx="2" cy="-28" r="15"/>
+    <path d="M -10 -38 L -14 -52 L -2 -42 Z"/>
+    <path d="M 14 -38 L 18 -52 L 6 -42 Z"/>
+  </g>
+</svg>

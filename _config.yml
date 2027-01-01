@@ -1,0 +1,58 @@
+title: "Pet MBTI: The Quiet Match"
+description: "Gentle pet matching, guided by private on-device ONNX ($0.00/mo static edge)."
+lang: "en"
+url: "https://littlepsilon.github.io"
+baseurl: "/pet-mbti"
+
+# Use custom Warm Botanical layout in _layouts/default.html instead of default Primer theme
+theme: null
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+  - jekyll-readme-index
+
+relative_links:
+  enabled: true
+  collections: true
+
+readme_index:
+  enabled: true
+  remove_originals: false
+  with_frontmatter: false
+
+titles_from_headings:
+  enabled: true
+  strip_title: false
+  collections: true
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+
+include:
+  - public/.nojekyll
+
+exclude:
+  - .github
+  - .gitignore
+  - .jekyll-cache
+  - .pytest_cache
+  - Gemfile
+  - Gemfile.lock
+  - notebooks
+  - requirements.txt
+  - scripts
+  - src
+  - tests
+  - vendor
+  - "**/__pycache__"

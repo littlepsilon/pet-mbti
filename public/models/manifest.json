@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0.0",
+  "project": "Pet MBTI Oracle & Fairness-Boosted Shelter Matching",
+  "contest_notice": "Independent PetFinder.my AI Fur Good contest entry — not an official PetFinder.my service; zero live scraping; simulated demo.",
+  "runtime": "onnxruntime-web (WASM) with deterministic pure-JS parity fallback",
+  "models": [
+    {
+      "id": "pet-matcher-ranker-v1",
+      "file": "pet_matcher_ranker.onnx",
+      "status": "active",
+      "role": "matcher_and_longstay_ranker",
+      "architecture": "MLP(28->64->32->2, ReLU, Sigmoid)",
+      "opset": 13,
+      "precision": "FP32",
+      "license": "MIT",
+      "commercial_ok": true,
+      "size_bytes": 16497,
+      "sha256": "4308010886f03f20c615d012db6557a7899d53c5eaaedaaf671027e5f87d6f86",
+      "inputs": [
+        {
+          "name": "features",
+          "shape": [
+            "batch",
+            28
+          ],
+          "dtype": "float32",
+          "feature_order_28d": [
+            "user_ei",
+            "user_sn",
+            "user_tf",
+            "user_jp",
+            "home_indoor",
+            "activity_level",
+            "household_openness",
+            "pet_ei",
+            "pet_sn",
+            "pet_tf",
+            "pet_jp",
+            "is_dog",
+            "age_log_norm",
+            "is_mixed_breed",
+            "maturity_size_norm",
+            "fur_length_norm",
+            "is_vaccinated",
+            "is_dewormed",
+            "is_sterilized",
+            "health_alert",
+            "photo_amt_norm",
+            "no_photo_flag",
+            "quantity_norm",
+            "fee_norm",
+            "desc_len_norm",
+            "sentiment_score",
+            "adopter_indoor_cue",
+            "adopter_active_family_cue"
+          ],
+          "slices": {
+            "user_mbti_4d": {
+              "start": 0,
+              "end": 4,
+              "range": [
+                -1.0,
+                1.0
+              ],
+              "sign": "+1=E/S/T/J, -1=I/N/F/P"
+            },
+            "user_lifestyle_3d": {
+              "start": 4,
+              "end": 7,
+              "range": [
+                0.0,
+                1.0
+              ],
+              "keys": [
+                "home_indoor",
+                "activity_level",
+                "household_openness"
+              ]
+            },
+            "pet_features_21d": {
+              "start": 7,
+              "end": 28,
+              "source": "pets_index.json -> pet.features_21d"
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "scores",
+          "shape": [
+            "batch",
+            2
+          ],
+          "dtype": "float32",
+          "columns": [
+            "match_score_0_1",
+            "longstay_risk_prob_0_1"
+          ],
+          "sigmoid_applied_in_graph": true
+        }
+      ],
+      "benchmarks": {
+        "cpu_ort_runs": 40,
+        "latency_b1_p50_ms": 0.0104,
+        "latency_b1_p95_ms": 0.0113,
+        "latency_b192_p50_ms": 0.0265,
+        "latency_b192_p95_ms": 0.0304,
+        "max_parity_diff": 8.94e-08
+      },
+      "metrics": {
+        "prevalence_speed4": 0.2799,
+        "cv5_mlp_roc_auc": 0.7428,
+        "cv5_mlp_pr_auc": 0.5107,
+        "cv5_mlp_fold_roc_std": 0.0048,
+        "cv5_logreg_roc_auc": 0.7041,
+        "cv5_logreg_pr_auc": 0.4655,
+        "loso_15states_pooled_roc_auc": 0.7097,
+        "loso_15states_pooled_pr_auc": 0.472,
+        "loso_15states_macro_roc_auc": 0.7083,
+        "joint_holdout_risk_roc_auc": 0.7432,
+        "joint_holdout_risk_pr_auc": 0.532,
+        "joint_holdout_match_mae": 0.0471,
+        "joint_holdout_match_r2": 0.8424
+      }
+    }
+  ]
+}
